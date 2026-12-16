@@ -40,6 +40,14 @@
         </el-col>
         <el-col :span="12">
           <div class="info-item">
+            <label class="info-label">工号：</label>
+            <span class="info-value plaintext">{{ info.employeeNo }}</span>
+          </div>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20" class="mb8">
+        <el-col :span="12">
+          <div class="info-item">
             <label class="info-label">用户状态：</label>
             <span class="info-value plaintext">
               <el-tag size="small" :type="info.status === '0' ? 'success' : 'danger'">{{ info.status === '0' ? '正常' : '停用' }}</el-tag>

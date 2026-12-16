@@ -7,6 +7,9 @@
           <el-form-item label="用户名称" prop="userName">
             <el-input v-model="queryParams.userName" placeholder="请输入用户名称" clearable style="width: 240px" @keyup.enter.native="handleQuery" />
           </el-form-item>
+          <el-form-item label="工号" prop="employeeNo">
+            <el-input v-model="queryParams.employeeNo" placeholder="请输入工号" clearable style="width: 240px" @keyup.enter.native="handleQuery" />
+          </el-form-item>
           <el-form-item label="手机号码" prop="phonenumber">
             <el-input v-model="queryParams.phonenumber" placeholder="请输入手机号码" clearable style="width: 240px" @keyup.enter.native="handleQuery" />
           </el-form-item>
@@ -52,6 +55,7 @@
             </template>
           </el-table-column>
           <el-table-column label="用户昵称" align="center" key="nickName" prop="nickName" v-if="columns.nickName.visible" :show-overflow-tooltip="true" />
+          <el-table-column label="工号" align="center" key="employeeNo" prop="employeeNo" v-if="columns.employeeNo.visible" :show-overflow-tooltip="true" />
           <el-table-column label="部门" align="center" key="deptName" prop="dept.deptName" v-if="columns.deptName.visible" :show-overflow-tooltip="true" />
           <el-table-column label="手机号码" align="center" key="phonenumber" prop="phonenumber" v-if="columns.phonenumber.visible" width="120" />
           <el-table-column label="状态" align="center" key="status" v-if="columns.status.visible">
@@ -91,6 +95,13 @@
               <el-input v-model="form.nickName" placeholder="请输入用户昵称" maxlength="30" />
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="工号" prop="employeeNo">
+              <el-input v-model="form.employeeNo" placeholder="请输入工号" maxlength="30" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
           <el-col :span="12">
             <el-form-item label="归属部门" prop="deptId">
               <treeselect v-model="form.deptId" :options="enabledDeptOptions" :show-count="true" placeholder="请选择归属部门" />
@@ -227,6 +238,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         userName: undefined,
+        employeeNo: undefined,
         phonenumber: undefined,
         status: undefined,
         deptId: undefined
@@ -236,6 +248,7 @@ export default {
         userId: { label: '用户编号', visible: true },
         userName: { label: '用户名称', visible: true },
         nickName: { label: '用户昵称', visible: true },
+        employeeNo: { label: '工号', visible: true },
         deptName: { label: '部门', visible: true },
         phonenumber: { label: '手机号码', visible: true },
         status: { label: '状态', visible: true },
@@ -249,6 +262,9 @@ export default {
         ],
         nickName: [
           { required: true, message: "用户昵称不能为空", trigger: "blur" }
+        ],
+        employeeNo: [
+          { max: 30, message: "工号长度不能超过30个字符", trigger: "blur" }
         ],
         email: [
           {
@@ -331,6 +347,7 @@ export default {
         deptId: undefined,
         userName: undefined,
         nickName: undefined,
+        employeeNo: undefined,
         password: undefined,
         phonenumber: undefined,
         email: undefined,
